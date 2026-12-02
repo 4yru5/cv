@@ -261,7 +261,7 @@ security tooling with static analysis and LLM agents.}
 \section{Projects}
 \begin{resumeSubHeadingList}
 
-  \resumeProjectHeading{\textbf{ProofTrace} -- Exploitability-first PR security review agent}{}
+  \resumeProjectHeading{\textbf{\link{https://github.com/4yru5/prooftrace}{ProofTrace}} -- Exploitability-first PR security review agent}{\small \link{https://github.com/4yru5/prooftrace}{GitHub}}
   \begin{resumeItemList}
     \resumeItem{Uses \textbf{tree-sitter} to build a source-to-sink reachability graph of the
                  changed code; a \textbf{LangGraph} investigator running on a local
@@ -271,7 +271,7 @@ security tooling with static analysis and LLM agents.}
                  planted BOLA (CWE-639) while clearing a same-shape safe endpoint.}
   \end{resumeItemList}
 
-  \resumeProjectHeading{\textbf{checkpoint-zero} -- Crash-recovery benchmark for agent workflows}{}
+  \resumeProjectHeading{\textbf{\link{https://github.com/4yru5/checkpoint-zero}{checkpoint-zero}} -- Crash-recovery benchmark for agent workflows}{\small \link{https://github.com/4yru5/checkpoint-zero}{GitHub}}
   \begin{resumeItemList}
     \resumeItem{Runs the same security review job as a plain Python script,
                  \textbf{LangGraph} with SQLite checkpoints and \textbf{Temporal}, then kills each
@@ -280,20 +280,22 @@ security tooling with static analysis and LLM agents.}
                  19.5\,s without.}
   \end{resumeItemList}
 
-  \resumeProjectHeading{\textbf{PPx} -- Prompt Pattern Index}{}
-  \begin{resumeItemList}
-    \resumeItem{LangGraph pipeline that classifies prompts across 4
-                 prompt-injection pattern families (prompt extraction,
-                 instruction override, data exposure, malicious patterns) and
-                 produces a risk score, severity rating and security report.}
-  \end{resumeItemList}
 
-  \resumeProjectHeading{\textbf{Attack Surface Mapper} -- Codebase attack surface discovery}{}
+  \resumeProjectHeading{\textbf{\link{https://github.com/4yru5/attack-surface-mapper}{Attack Surface Mapper}} -- Codebase attack surface discovery}{\small \link{https://github.com/4yru5/attack-surface-mapper}{GitHub}}
   \begin{resumeItemList}
     \resumeItem{Application-understanding engine that maps a codebase in 4
                  discovery stages (framework, routes, authentication, external
                  services) before vulnerability hunting; surfaced 37 routes, 4
                  admin routes and 2 external services on a sample Express app.}
+  \end{resumeItemList}
+
+  \resumeProjectHeading{\textbf{\link{https://github.com/4yru5/ai-agent-adversarial-writeups}{AI Agent Adversarial Writeups}} -- Curated AI red-team reading index}{\small \link{https://github.com/4yru5/ai-agent-adversarial-writeups}{GitHub}}
+  \begin{resumeItemList}
+    \resumeItem{Curated index of nearly 300 public writeups on attacks against AI
+                 agents, grouped into indirect prompt injection, jailbreaks and
+                 guardrail bypass, \textbf{MCP} and agent tooling, AI platform and
+                 infrastructure flaws and classic web bugs in AI products, plus
+                 practice resources for authorised AI red-teaming.}
   \end{resumeItemList}
 
 \end{resumeSubHeadingList}

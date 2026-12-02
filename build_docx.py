@@ -28,7 +28,7 @@ OUT = ROOT / "cv.docx"
 # Word-friendly replacements for the custom macros in cv.tex. Each key is the
 # name of a \newcommand / \newenvironment; its whole definition is replaced.
 OVERRIDES = {
-    "resumeProjectHeading": r"\newcommand{\resumeProjectHeading}[2]{\item[] #1}",
+    "resumeProjectHeading": r"\newcommand{\resumeProjectHeading}[2]{\item[] #1 | #2}",
     "midcell": r"\newcommand{\midcell}[1]{#1}",
     "awardsTableRow": r"\newcommand{\awardsTableRow}[6]{#1 & #2 & #3 & #4 & #5 & #6 \\}",
     "awardsTable": (
