@@ -1,12 +1,14 @@
 name: Build CV PDF
 
 # Runs every time cv.tex changes on the main branch (or when started by hand
-# from the Actions tab), compiles it with LaTeX and saves cv.pdf in the repo.
+# from the Actions tab), compiles it with LaTeX and saves cv.pdf in the repo,
+# plus a Word version (cv.docx) made from the same cv.tex.
 on:
   push:
     branches: [main]
     paths:
       - cv.tex
+      - build_docx.py
       - .github/workflows/build-cv.yml
   workflow_dispatch:
 
@@ -25,17 +27,30 @@ jobs:
         with:
           root_file: cv.tex
 
-      - name: Save cv.pdf back into the repository
+      - name: Build the Word version (cv.docx) with pandoc
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc
+          pip install --quiet python-docx
+          python3 build_docx.py
+
+      - name: Save cv.pdf and cv.docx back into the repository
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: Rebuild cv.pdf
-          file_pattern: cv.pdf
+          commit_message: Rebuild cv.pdf and cv.docx
+          file_pattern: cv.pdf cv.docx
 
       - name: Also attach cv.pdf to this run
         uses: actions/upload-artifact@v7
         with:
           name: cv-pdf
           path: cv.pdf
+
+      - name: Also attach cv.docx to this run
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-docx
+          path: cv.docx
 
   # Turns cv.pdf into a web page (like zeyu2001/cv) and publishes it on
   # GitHub Pages at https://OWNER.github.io/REPO/
